@@ -1,0 +1,153 @@
+:root {
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --text-color: #e0e0e0;
+    --accent-color: #ff4757;
+    --success-color: #2ed573;
+    --warning-color: #ffa502;
+    --border-color: #333333;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    color: #ffffff;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+section {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+/* Form Styles */
+.input-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+input, select, button {
+    background: #2a2a2a;
+    border: 1px solid var(--border-color);
+    color: #fff;
+    padding: 12px;
+    border-radius: 5px;
+    font-size: 0.95rem;
+}
+
+input { flex: 2; min-width: 150px; }
+select { flex: 1; min-width: 120px; }
+button {
+    background: var(--accent-color);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s;
+}
+
+button:hover { background: #ff6b81; }
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+}
+
+.stat-card p { font-size: 2rem; font-weight: bold; margin: 10px 0 0 0; }
+.stat-card.paid p { color: var(--success-color); }
+.stat-card.pending p { color: var(--warning-color); }
+
+/* Table Styles */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th { background-color: #1a1a1a; color: #fff; }
+
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.status-badge.Paid { background: rgba(46, 213, 115, 0.2); color: var(--success-color); }
+.status-badge.Pending { background: rgba(255, 165, 2, 0.2); color: var(--warning-color); }
+
+.toggle-btn {
+    background: #333;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+}
+/* Upgraded Grid for Inputs */
+.input-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    align-items: end; /* Aligns inputs perfectly even with the date label */
+}
+
+.date-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+input, select, button {
+    background: #2a2a2a;
+    border: 1px solid var(--border-color);
+    color: #fff;
+    padding: 12px;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    width: 100%; /* Forces elements to fill their grid square nicely */
+    box-sizing: border-box;
+}

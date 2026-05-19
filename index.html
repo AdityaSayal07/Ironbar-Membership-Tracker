@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IronBase | Gym Fee Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- *********Container for Adding Members**********-->
+    <div class="container">
+        <header>
+            <h1>IronBase Tracker</h1>
+            <p>Manage members, payments, and registration status.</p>
+        </header>
+
+        <div class="input-group" style="display: flex; flex-direction: column; gap: 15px; background: #111; padding: 25px; border-radius: 8px; border: 1px solid #222;">
+    
+    <div style="display: flex; gap: 15px; width: 100%;">
+
+        <div style="flex: 2; min-width: 200px;">
+
+            <label style="font-size:0.8rem; display:block; margin-bottom:6px; color: #aaa;">Member Full Name:</label>
+            <input type="text" id="memberName" placeholder="Enter full name" style="width: 100%; box-sizing: border-box;" required>
+        </div>
+        <div style="flex: 1.5; min-width: 180px;">
+            <label style="font-size:0.8rem; display:block; margin-bottom:6px; color: #aaa;">WhatsApp Number:</label>
+            <input type="tel" id="memberPhone" placeholder="10 digits" style="width: 100%; box-sizing: border-box;" required>
+        </div>
+        <div style="flex: 1; min-width: 120px;">
+            <label style="font-size:0.8rem; display:block; margin-bottom:6px; color: #aaa;">Fee Charged (₹):</label>
+            <input type="number" id="memberFee" placeholder="Amount" style="width: 100%; box-sizing: border-box;" required>
+        </div>
+    </div>
+
+    <div style="display: flex; gap: 15px; width: 100%; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 150px;">
+            <label style="font-size:0.8rem; display:block; margin-bottom:6px; color: #aaa;">Training Type:</label>
+            <select id="trainingType" onchange="togglePTFields()" style="width: 100%;">
+                <option value="General">General Training</option>
+                <option value="PT">Personal Training (PT)</option>
+            </select>
+        </div>
+
+        <div style="flex: 1; min-width: 150px;">
+            <label style="font-size:0.8rem; display:block; margin-bottom:6px; color: #aaa;">Membership Plan:</label>
+            <select id="planDuration" style="width: 100%;">
+                <option value="1">Monthly Membership</option>
+                <option value="3">Quarterly Membership</option>
+                <option value="6">6 Months Membership</option>
+                <option value="12">12 Months Membership</option>
+            </select>
+        </div>
+
+        <div style="flex: 1; min-width: 150px;">
+            <label for="joinDate" style="font-size:0.8rem; display:block; margin-bottom:6px; color: #aaa;">Joining/Payment Date:</label>
+            <input type="date" id="joinDate" style="width: 100%; box-sizing: border-box;" required>
+        </div>
+
+        <div style="flex: 1; min-width: 120px;">
+            <label style="font-size:0.8rem; display:block; margin-bottom:6px; color: #aaa;">Status:</label>
+            <select id="paymentStatus" style="width: 100%;">
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="conditionalPTFields" style="display: none; gap: 15px; background: #1a1a1a; padding: 15px; border-radius: 6px; border: 1px dashed #333; width: 100%; box-sizing: border-box;">
+        <div style="flex: 2; min-width: 200px;">
+            <label style="font-size:0.8rem; display:block; margin-bottom:6px; color: #25D366;">Assign Trainer Name:</label>
+            <input type="text" id="trainerName" placeholder="e.g., Coach Vikram" style="width: 100%; box-sizing: border-box;">
+        </div>
+        <div style="flex: 1; min-width: 150px;">
+            <label style="font-size:0.8rem; display:block; margin-bottom:6px; color: #25D366;">Total PT Sessions Bundled:</label>
+            <input type="number" id="ptSessions" placeholder="e.g., 12" value="12" style="width: 100%; box-sizing: border-box;">
+        </div>
+    </div>
+
+    <button type="submit" style="width: 100%; font-weight: bold; padding: 12px; cursor: pointer; margin-top: 5px;">Register Member</button>
+</div>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Members</h3>
+                <p id="totalCount">0</p>
+            </div>
+            <div class="stat-card paid">
+                <h3>Total Paid</h3>
+                <p id="paidCount">0</p>
+            </div>
+            <div class="stat-card pending">
+                <h3>Total Pending</h3>
+                <p id="pendingCount">0</p>
+            </div>
+        </section>
+
+        <section class="table-section">
+            <section class="table-section">
+    <h2>Member Database</h2>
+    
+
+
+
+    <!-- Nav for adding and removing the members-->
+
+
+
+    <div class="table-nav" style="margin-bottom: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+    <button id="navAll" onclick="filterTable('all')">All Members</button>
+    <button id="navGeneral" onclick="filterTable('general')">General Access</button>
+    <button id="navPT" onclick="filterTable('pt')">Personal Training (PT)</button>
+    
+    <button id="navPending" onclick="filterTable('pending')" style="background-color: #222; color: #fff; border: 1px solid #444; padding: 8px 16px; border-radius: 4px; font-weight: bold; cursor: pointer;">⚠️ Pending Payments</button>
+</div>
+
+
+<!-- *************Membership Table******************--> 
+
+    <table id="membersTable">
+            <h2>Member Database</h2>
+            <table id="membersTable">
+      <thead>
+    <tr>
+        <th>Name</th>
+        <th>WhatsApp</th>
+        <th>Monthly Fee</th>
+        <th>Status</th>
+        <th>PT Assigned</th> <th>Sessions Left</th> <th>Action</th>
+    </tr>
+</thead>
+
+
+                <tbody id="tableBody">
+                    
+                    </tbody>
+            </table>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
